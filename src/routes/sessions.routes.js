@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import passport from 'passport';
+import { register, login, current, logout } from '../controllers/session.controller.js';
+import { authenticate } from '../middlewares/auth.middleware.js';
+import { validate } from '../middlewares/validation.middleware.js';
+import { registerRules, loginRules } from '../middlewares/validators.js';
+const router = Router();
+router.post('/register', registerRules, validate, passport.authenticate('register', { session: false }), register);
+router.post('/login', loginRules, validate, passport.authenticate('login', { session: false }), login);
+router.get('/current', authenticate, current);
+router.post('/logout', logout);
+export default router;
